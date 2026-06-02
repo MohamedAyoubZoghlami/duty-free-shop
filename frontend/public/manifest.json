@@ -1,0 +1,13 @@
+{
+  "name": "Tunis-Carthage Duty Free",
+  "short_name": "TUN Duty Free",
+  "description": "Réservez vos produits duty-free en ligne — Aéroport International Tunis-Carthage",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a3a5c",
+  "theme_color": "#1a3a5c",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    /* Soft neutral surface — gives cards somewhere to "sit" instead of dissolving into white */
+    @apply font-sans text-gray-900 antialiased bg-gray-50 dark:bg-gray-950 dark:text-gray-100;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  [dir="rtl"] { @apply font-arabic; }
+  h1, h2, h3, h4, h5, h6 { @apply font-semibold tracking-tight; }
+}
+
+@layer components {
+  /* Surfaces — cards sit on the gray body; borders + subtle shadow define them */
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-md border border-gray-200 dark:border-gray-800 shadow-sm;
+  }
+  /* Card hover — lifts subtly: stronger border, slightly bigger shadow */
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-gray-300 dark:hover:border-gray-700 hover:shadow-md;
+  }
+  /* Product hover — image zooms, card lifts. Used as the OUTER wrapper of a product card */
+  .product-card {
+    @apply card overflow-hidden transition-all duration-200
+           hover:border-primary-300 dark:hover:border-primary-700
+           hover:shadow-md hover:-translate-y-0.5;
+  }
+  .product-card-image {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .product-card:hover .product-card-image {
+    @apply scale-105;
+  }
+
+  /* Layout */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Inputs */
+  .input-base {
+    @apply w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-700
+           bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
+           placeholder-gray-400 text-sm
+           focus:outline-none focus:ring-1 focus:ring-primary-800 focus:border-primary-800
+           transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500;
+  }
+
+  /* Buttons */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md font-medium text-sm transition-colors
+           focus:outline-none focus:ring-1 focus:ring-offset-1
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary,
+  .btn-airport {
+    @apply btn-base bg-primary-800 hover:bg-primary-900 text-white focus:ring-primary-800 px-4 py-2;
+  }
+  .btn-secondary {
+    @apply btn-base bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800
+           text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-700
+           focus:ring-gray-400 px-4 py-2;
+  }
+  .btn-danger {
+    @apply btn-base bg-red-600 hover:bg-red-700 text-white focus:ring-red-500 px-4 py-2;
+  }
+  .btn-ghost {
+    @apply btn-base text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800
+           focus:ring-gray-400 px-3 py-1.5;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border;
+  }
+  .badge-pending   { @apply badge bg-amber-50  text-amber-800  border-amber-200  dark:bg-amber-900/20  dark:text-amber-300  dark:border-amber-900/40; }
+  .badge-confirmed { @apply badge bg-blue-50   text-blue-800   border-blue-200   dark:bg-blue-900/20   dark:text-blue-300   dark:border-blue-900/40; }
+  .badge-packed    { @apply badge bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-900/20 dark:text-indigo-300 dark:border-indigo-900/40; }
+  .badge-ready     { @apply badge bg-green-50  text-green-800  border-green-200  dark:bg-green-900/20  dark:text-green-300  dark:border-green-900/40; }
+  .badge-collected { @apply badge bg-gray-50   text-gray-700   border-gray-200   dark:bg-gray-800/50   dark:text-gray-300   dark:border-gray-700; }
+  .badge-cancelled { @apply badge bg-red-50    text-red-800    border-red-200    dark:bg-red-900/20    dark:text-red-300    dark:border-red-900/40; }
+  .badge-expired   { @apply badge bg-gray-50   text-gray-500   border-gray-200   dark:bg-gray-800/50   dark:text-gray-400   dark:border-gray-700; }
+
+  /* Headings */
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-gray-900 dark:text-white;
+  }
+  .page-subtitle {
+    @apply text-sm text-gray-500 dark:text-gray-400 mt-1;
+  }
+  .section-title {
+    @apply text-lg font-semibold tracking-tight text-gray-900 dark:text-white;
+  }
+
+  /* Table column header — used consistently across all tables */
+  .th-cell {
+    @apply px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500;
+  }
+
+  /* Menu items inside dropdowns (modern) */
+  .menu-item {
+    @apply flex items-center gap-2 px-3 py-2 mx-1 text-sm rounded-md
+           text-gray-700 dark:text-gray-200 transition-colors
+           hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white
+           cursor-pointer;
+  }
+  .menu-item-active {
+    @apply bg-primary-50 dark:bg-primary-900/30 text-primary-800 dark:text-primary-200 font-medium;
+  }
+  .menu-item-danger {
+    @apply text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-700 dark:hover:text-red-300;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-100 dark:bg-gray-800 rounded;
+  }
+}
